@@ -90,7 +90,8 @@ export const downloadChapter = async (
     await downloadFiles(chapterText, plugin, novel.id, chapter.id);
 
     await dbManager.write(async tx => {
-      tx.update(chapterSchema)
+      await tx
+        .update(chapterSchema)
         .set({ isDownloaded: true })
         .where(eq(chapterSchema.id, chapter.id))
         .run();

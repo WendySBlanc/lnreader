@@ -85,14 +85,16 @@ export const migrateNovel = async (
         genres: fromNovel.genres || toNovel!.genres || '',
         inLibrary: true,
       })
-      .where(eq(novelSchema.id, toNovel!.id));
+      .where(eq(novelSchema.id, toNovel!.id))
+      .run();
     await tx
       .update(novelCategorySchema)
       .set({
         novelId: toNovel!.id,
       })
-      .where(eq(novelCategorySchema.novelId, fromNovel.id));
-    await tx.delete(novelSchema).where(eq(novelSchema.id, fromNovel.id));
+      .where(eq(novelCategorySchema.novelId, fromNovel.id))
+      .run();
+    await tx.delete(novelSchema).where(eq(novelSchema.id, fromNovel.id)).run();
   });
 
   const fromPersistenceInput: NovelPersistenceInput = {
@@ -144,7 +146,8 @@ export const migrateNovel = async (
           readTime: fromChapter.readTime,
           progress: fromChapter.progress,
         })
-        .where(eq(chapterSchema.id, toChapter.id));
+        .where(eq(chapterSchema.id, toChapter.id))
+        .run();
     });
 
     if (fromChapter.isDownloaded) {
