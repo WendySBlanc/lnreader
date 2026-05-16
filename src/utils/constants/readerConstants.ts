@@ -6,10 +6,15 @@ export const presetReaderThemes: ReaderTheme[] = [
   { backgroundColor: '#F7DFC6', textColor: '#593100' },
   { backgroundColor: '#dce5e2', textColor: '#000000' },
   { backgroundColor: '#292832', textColor: '#CCCCCC' },
-  {
-    backgroundColor: '#000000',
-    textColor: '#FFFFFFB3',
-  },
+  { backgroundColor: '#000000', textColor: '#FFFFFFB3' },
+  // Solarized Light
+  { backgroundColor: '#fdf6e3', textColor: '#586e75' },
+  // Solarized Dark
+  { backgroundColor: '#002b36', textColor: '#93a1a1' },
+  // Nord (dark)
+  { backgroundColor: '#2e3440', textColor: '#d8dee9' },
+  // Gruvbox (dark)
+  { backgroundColor: '#282828', textColor: '#ebdbb2' },
 ];
 
 interface TextAlignments {

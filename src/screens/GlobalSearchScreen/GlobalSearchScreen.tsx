@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ProgressBar } from 'react-native-paper';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Chip, ProgressBar } from 'react-native-paper';
 
 import {
   EmptyView,
@@ -11,7 +11,7 @@ import {
 import GlobalSearchResultsList from './components/GlobalSearchResultsList';
 
 import { useSearch } from '@hooks';
-import { useTheme } from '@hooks/persisted';
+import { useSavedSearches, useTheme } from '@hooks/persisted';
 
 import { getString } from '@strings/translations';
 import { useGlobalSearch } from './hooks/useGlobalSearch';
@@ -33,11 +33,16 @@ const GlobalSearchScreen = (props: Props) => {
   const onChangeText = (text: string) => setSearchText(text);
 
   const [hasResultsOnly, setHasResultsOnly] = useState(false);
+  const { savedSearches, addSearch, removeSearch } = useSavedSearches();
 
   const { searchResults, progress } = useGlobalSearch({
     defaultSearchText: searchText,
     hasResultsOnly,
   });
+
+  const trimmedSearch = searchText.trim();
+  const canSaveCurrent =
+    trimmedSearch.length > 0 && !savedSearches.includes(trimmedSearch);
 
   return (
     <SafeAreaView>
@@ -68,6 +73,37 @@ const GlobalSearchScreen = (props: Props) => {
           />
         </View>
       ) : null}
+      {savedSearches.length > 0 || canSaveCurrent ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.savedContainer}
+        >
+          {canSaveCurrent ? (
+            <Chip
+              icon="bookmark-plus-outline"
+              mode="outlined"
+              onPress={() => addSearch(trimmedSearch)}
+              style={styles.savedChip}
+              theme={{ colors: theme }}
+            >
+              {getString('globalSearch.saveSearch')}
+            </Chip>
+          ) : null}
+          {savedSearches.map(term => (
+            <Chip
+              key={term}
+              icon="bookmark"
+              onPress={() => setSearchText(term)}
+              onClose={() => removeSearch(term)}
+              style={styles.savedChip}
+              theme={{ colors: theme }}
+            >
+              {term}
+            </Chip>
+          ))}
+        </ScrollView>
+      ) : null}
       <GlobalSearchResultsList
         searchResults={searchResults}
         ListEmptyComponent={
@@ -91,5 +127,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingTop: 16,
     flexDirection: 'row',
+  },
+  savedContainer: {
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    gap: 6,
+    alignItems: 'center',
+  },
+  savedChip: {
+    marginEnd: 6,
   },
 });

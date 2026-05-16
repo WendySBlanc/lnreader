@@ -43,8 +43,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const MainNavigator = () => {
   const theme = useTheme();
-  const { updateLibraryOnLaunch } = useAppSettings();
-  const { refreshPlugins } = usePlugins();
+  const { updateLibraryOnLaunch, autoUpdatePluginsOnLaunch } = useAppSettings();
+  const { refreshPlugins, updateAllPlugins } = usePlugins();
   const [isOnboarded] = useMMKVBoolean('IS_ONBOARDED');
 
   useEffect(() => {
@@ -64,9 +64,19 @@ const MainNavigator = () => {
     }
     if (isOnboarded) {
       // hack this helps app has enough time to initialize database;
-      refreshPlugins();
+      refreshPlugins().then(() => {
+        if (autoUpdatePluginsOnLaunch) {
+          updateAllPlugins();
+        }
+      });
     }
-  }, [isOnboarded, refreshPlugins, updateLibraryOnLaunch]);
+  }, [
+    isOnboarded,
+    refreshPlugins,
+    updateAllPlugins,
+    updateLibraryOnLaunch,
+    autoUpdatePluginsOnLaunch,
+  ]);
 
   const { isNewVersion, latestRelease } = useGithubUpdateChecker();
 

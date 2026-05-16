@@ -144,6 +144,8 @@ export interface StringMap {
   'browseScreen.selectNovel': 'string';
   'browseScreen.uninstalledPlugin': 'string';
   'browseScreen.unpinnedPlugin': 'string';
+  'browseScreen.updateAll': 'string';
+  'browseScreen.updateAllResult': 'string';
   'browseScreen.updateFailed': 'string';
   'browseScreen.updatedTo': 'string';
   'browseScreen.settings.title': 'string';
@@ -259,12 +261,15 @@ export interface StringMap {
   'generalSettingsScreen.refreshMetadata': 'string';
   'generalSettingsScreen.refreshMetadataDescription': 'string';
   'generalSettingsScreen.sortOrder': 'string';
+  'generalSettingsScreen.autoUpdatePlugins': 'string';
+  'generalSettingsScreen.autoUpdatePluginsDesc': 'string';
   'generalSettingsScreen.updateLibrary': 'string';
   'generalSettingsScreen.updateLibraryDesc': 'string';
   'generalSettingsScreen.updateOngoing': 'string';
   'generalSettingsScreen.updateTime': 'string';
   'generalSettingsScreen.useFAB': 'string';
   'globalSearch.allSources': 'string';
+  'globalSearch.saveSearch': 'string';
   'globalSearch.searchIn': 'string';
   'history': 'string';
   'historyScreen.chapter': 'string';
@@ -407,8 +412,10 @@ export interface StringMap {
   'readerScreen.nextChapter': 'string';
   'readerScreen.noNextChapter': 'string';
   'readerScreen.noPreviousChapter': 'string';
+  'readerSettings.autoHideUIDelay': 'string';
   'readerSettings.autoScrollInterval': 'string';
   'readerSettings.autoScrollOffset': 'string';
+  'readerSettings.markReadAtPercentage': 'string';
   'readerSettings.backgroundColor': 'string';
   'readerSettings.backgroundColorModal': 'string';
   'readerSettings.clearCustomCSS': 'string';
@@ -432,9 +439,12 @@ export interface StringMap {
   'readerSettings.verticalSeekbarDesc': 'string';
   'readerSettings.volumeButtonOffset': 'string';
   'sourceScreen.noResultsFound': 'string';
+  'statsScreen.currentStreak': 'string';
   'statsScreen.downloadedChapters': 'string';
   'statsScreen.genreDistribution': 'string';
+  'statsScreen.longestStreak': 'string';
   'statsScreen.readChapters': 'string';
+  'statsScreen.readingStreak': 'string';
   'statsScreen.sources': 'string';
   'statsScreen.statusDistribution': 'string';
   'statsScreen.title': 'string';

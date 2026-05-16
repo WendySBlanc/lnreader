@@ -1,8 +1,9 @@
 import { countBy } from 'lodash-es';
-import { eq, count, and, sql } from 'drizzle-orm';
+import { eq, count, and, sql, isNotNull } from 'drizzle-orm';
 import { LibraryStats } from '../types';
 import { dbManager } from '@database/db';
 import { novelSchema, chapterSchema } from '@database/schema';
+import { computeReadingStreak } from '@utils/readingStreak';
 
 /**
  * Get library statistics (novel count and distinct sources) using Drizzle ORM
@@ -104,6 +105,22 @@ export const getNovelGenresFromDb = async (): Promise<LibraryStats> => {
   });
 
   return { genres: countBy(genres) };
+};
+
+/**
+ * Get reading streak from history (distinct days with at least one chapter read).
+ */
+export const getReadingStreakFromDb = async (): Promise<LibraryStats> => {
+  const rows = await dbManager
+    .select({ readTime: chapterSchema.readTime })
+    .from(chapterSchema)
+    .where(isNotNull(chapterSchema.readTime))
+    .all();
+
+  const dates = rows.map(r => r.readTime).filter((t): t is string => !!t);
+
+  const { currentStreak, longestStreak } = computeReadingStreak(dates);
+  return { currentStreak, longestStreak };
 };
 
 /**

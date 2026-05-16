@@ -46,6 +46,7 @@ export interface AppSettings {
   updateLibraryOnLaunch: boolean;
   downloadNewChapters: boolean;
   refreshNovelMetadata: boolean;
+  autoUpdatePluginsOnLaunch: boolean;
 
   /**
    * Novel settings
@@ -90,6 +91,8 @@ export interface ChapterGeneralSettings {
   bionicReading: boolean;
   tapToScroll: boolean;
   TTSEnable: boolean;
+  markReadAtPercentage: number;
+  autoHideUIDelaySeconds: number;
 }
 
 export interface ReaderTheme {
@@ -154,6 +157,7 @@ const initialAppSettings: AppSettings = {
   updateLibraryOnLaunch: false,
   downloadNewChapters: false,
   refreshNovelMetadata: false,
+  autoUpdatePluginsOnLaunch: true,
 
   /**
    * Novel settings
@@ -186,6 +190,8 @@ export const initialChapterGeneralSettings: ChapterGeneralSettings = {
   bionicReading: false,
   tapToScroll: false,
   TTSEnable: true,
+  markReadAtPercentage: 97,
+  autoHideUIDelaySeconds: 0,
 };
 
 export const initialChapterReaderSettings: ChapterReaderSettings = {

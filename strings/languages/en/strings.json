@@ -159,6 +159,8 @@
     "selectNovel": "Select Novel",
     "uninstalledPlugin": "Uninstalled %{name}",
     "unpinnedPlugin": "Unpinned %{name}",
+    "updateAll": "Update all (%{count})",
+    "updateAllResult": "Plugins updated: %{updated}, failed: %{failed}",
     "updateFailed": "Update failed",
     "updatedTo": "Updated to %{version}",
     "settings": {
@@ -298,12 +300,15 @@
     "sortOrder": "Sort Order",
     "updateLibrary": "Update library on launch",
     "updateLibraryDesc": "Not recommended for low devices",
+    "autoUpdatePlugins": "Auto-update plugins on launch",
+    "autoUpdatePluginsDesc": "Installed plugins with available updates are upgraded silently when the app starts",
     "updateOngoing": "Only update ongoing novels",
     "updateTime": "Show last update time",
     "useFAB": "Use FAB in Library"
   },
   "globalSearch": {
     "allSources": "all sources",
+    "saveSearch": "Save search",
     "searchIn": "Search a novel in"
   },
   "history": "History",
@@ -494,8 +499,10 @@
     "noPreviousChapter": "There's no previous chapter"
   },
   "readerSettings": {
+    "autoHideUIDelay": "Auto-hide UI after (seconds, 0 = off)",
     "autoScrollInterval": "Scroll interval (seconds)",
     "autoScrollOffset": "Scroll offset (screen heights)",
+    "markReadAtPercentage": "Mark chapter read at scroll %",
     "backgroundColor": "Background color",
     "backgroundColorModal": "Background color",
     "clearCustomCSS": "Reset your custom CSS?",
@@ -523,9 +530,12 @@
     "noResultsFound": "No results found"
   },
   "statsScreen": {
+    "currentStreak": "Current streak (days)",
     "downloadedChapters": "Downloaded chapters",
     "genreDistribution": "Genre distribution",
+    "longestStreak": "Longest streak (days)",
     "readChapters": "Read chapters",
+    "readingStreak": "Reading streak",
     "sources": "Sources",
     "statusDistribution": "Status distribution",
     "title": "Statistics",

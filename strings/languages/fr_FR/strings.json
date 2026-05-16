@@ -159,6 +159,8 @@
     "selectNovel": "Sélectionnez un roman",
     "uninstalledPlugin": "Désinstallé %{name}",
     "unpinnedPlugin": "Unpinned %{name}",
+    "updateAll": "Tout mettre à jour (%{count})",
+    "updateAllResult": "Plugins mis à jour : %{updated}, échecs : %{failed}",
     "updateFailed": "Mise à jour échouée",
     "updatedTo": "Mis à jour %{version}",
     "settings": {
@@ -298,12 +300,15 @@
     "sortOrder": "Ordre de tri",
     "updateLibrary": "Mettre à jour la bibliothèque au lancement",
     "updateLibraryDesc": "Non recommandé pour les appareils ????",
+    "autoUpdatePlugins": "Mettre à jour les plugins au lancement",
+    "autoUpdatePluginsDesc": "Les plugins installés ayant une nouvelle version sont mis à jour silencieusement au démarrage de l'application",
     "updateOngoing": "Ne mettre à jour que les romans en cours",
     "updateTime": "Afficher la date de dernière mise à jour",
     "useFAB": "Utiliser FAB dans la bibliothèque"
   },
   "globalSearch": {
     "allSources": "toutes les sources",
+    "saveSearch": "Sauvegarder la recherche",
     "searchIn": "Rechercher un novel dans"
   },
   "history": "Historique",
@@ -494,8 +499,10 @@
     "noPreviousChapter": "Il n'y a pas de chapitre précédent"
   },
   "readerSettings": {
+    "autoHideUIDelay": "Masquer l'UI après (secondes, 0 = off)",
     "autoScrollInterval": "Scroll interval (seconds)",
     "autoScrollOffset": "Scroll offset (screen heights)",
+    "markReadAtPercentage": "Marquer chapitre lu à % défilé",
     "backgroundColor": "Couleur de fond",
     "backgroundColorModal": "Background color",
     "clearCustomCSS": "Reset your custom CSS?",
@@ -522,9 +529,12 @@
     "noResultsFound": "Aucun résultat trouvé"
   },
   "statsScreen": {
+    "currentStreak": "Série en cours (jours)",
     "downloadedChapters": "Chapitres téléchargés",
     "genreDistribution": "Répartition par genres",
+    "longestStreak": "Plus longue série (jours)",
     "readChapters": "Chapitres Lu",
+    "readingStreak": "Série de lecture",
     "sources": "Sources",
     "statusDistribution": "Répartition de l'état",
     "title": "Statistiques",

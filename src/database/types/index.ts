@@ -96,6 +96,8 @@ export interface LibraryStats {
   sourcesCount?: number;
   genres?: Record<string, number>;
   status?: Record<string, number>;
+  currentStreak?: number;
+  longestStreak?: number;
 }
 
 export interface BackupNovel extends NovelInfo {

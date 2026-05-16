@@ -10,6 +10,7 @@ const mockUsePlugins = jest.fn(() => ({
   installPlugin: jest.fn(),
   uninstallPlugin: jest.fn(),
   updatePlugin: jest.fn(),
+  updateAllPlugins: jest.fn(() => Promise.resolve({ updated: 0, failed: 0 })),
   togglePinPlugin: jest.fn(),
   isPinned: jest.fn(() => false),
 }));

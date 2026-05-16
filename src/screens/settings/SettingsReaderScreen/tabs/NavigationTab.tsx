@@ -20,6 +20,8 @@ const NavigationTab: React.FC = () => {
     autoScrollInterval = 10,
     autoScrollOffset = null,
     tapToScroll = false,
+    markReadAtPercentage = 97,
+    autoHideUIDelaySeconds = 0,
     setChapterGeneralSettings,
   } = useChapterGeneralSettings();
 
@@ -105,6 +107,38 @@ const NavigationTab: React.FC = () => {
           onPress={() => setChapterGeneralSettings({ pageReader: !pageReader })}
           theme={theme}
         />
+        <View style={styles.inputContainer}>
+          <TextInput
+            label={getString('readerSettings.markReadAtPercentage')}
+            mode="outlined"
+            keyboardType="numeric"
+            defaultValue={String(markReadAtPercentage)}
+            onChangeText={text => {
+              const n = Number(text);
+              if (!isNaN(n) && n >= 1 && n <= 100) {
+                setChapterGeneralSettings({ markReadAtPercentage: n });
+              }
+            }}
+            style={styles.textInput}
+            theme={{ colors: { ...theme } }}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <TextInput
+            label={getString('readerSettings.autoHideUIDelay')}
+            mode="outlined"
+            keyboardType="numeric"
+            defaultValue={String(autoHideUIDelaySeconds)}
+            onChangeText={text => {
+              const n = Number(text);
+              if (!isNaN(n) && n >= 0 && n <= 60) {
+                setChapterGeneralSettings({ autoHideUIDelaySeconds: n });
+              }
+            }}
+            style={styles.textInput}
+            theme={{ colors: { ...theme } }}
+          />
+        </View>
       </View>
 
       <View style={styles.section}>

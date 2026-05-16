@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState, memo } from 'react';
-import { Text, StyleSheet } from 'react-native';
+import { Text, StyleSheet, View } from 'react-native';
 import { Portal } from 'react-native-paper';
 import { LegendList, LegendListRenderItemProps } from '@legendapp/list';
 
@@ -10,6 +10,8 @@ import { getString } from '@strings/translations';
 import { BrowseScreenProps } from '@navigators/types';
 import { useBoolean } from '@hooks';
 import { getPlugin } from '@plugins/pluginManager';
+import { Button } from '@components';
+import { showToast } from '@utils/showToast';
 
 import DiscoverCard from '../discover/DiscoverCard';
 import SourceSettingsModal from './Modals/SourceSettings';
@@ -28,10 +30,45 @@ export const InstalledTab = memo(
       lastUsedPlugin,
       setLastUsedPlugin,
       pinnedPlugins,
+      updateAllPlugins,
+      refreshPlugins,
     } = usePlugins();
     const { showMyAnimeList, showAniList } = useBrowseSettings();
     const settingsModal = useBoolean();
     const [selectedPluginId, setSelectedPluginId] = useState<string>('');
+    const updatingAll = useBoolean();
+    const refreshing = useBoolean();
+
+    const onRefresh = useCallback(async () => {
+      if (refreshing.value) return;
+      refreshing.setTrue();
+      try {
+        await refreshPlugins();
+      } finally {
+        refreshing.setFalse();
+      }
+    }, [refreshPlugins, refreshing]);
+
+    const pluginsWithUpdates = useMemo(
+      () => filteredInstalledPlugins.filter(plg => plg.hasUpdate).length,
+      [filteredInstalledPlugins],
+    );
+
+    const handleUpdateAll = useCallback(async () => {
+      if (updatingAll.value) return;
+      updatingAll.setTrue();
+      try {
+        const { updated, failed } = await updateAllPlugins();
+        showToast(
+          getString('browseScreen.updateAllResult', {
+            updated,
+            failed,
+          }),
+        );
+      } finally {
+        updatingAll.setFalse();
+      }
+    }, [updateAllPlugins, updatingAll]);
 
     const pluginSettings = selectedPluginId
       ? getPlugin(selectedPluginId)?.pluginSettings
@@ -109,6 +146,8 @@ export const InstalledTab = memo(
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id + '_installed'}
         drawDistance={100}
+        onRefresh={onRefresh}
+        refreshing={refreshing.value}
         ListHeaderComponent={
           <>
             {/* Discover Section */}
@@ -182,13 +221,25 @@ export const InstalledTab = memo(
             ) : null}
 
             {/* All Installed Plugins Section */}
-            <Text
-              style={[styles.listHeader, { color: theme.onSurfaceVariant }]}
-            >
-              {searchText
-                ? getString('browseScreen.searchResults')
-                : getString('browseScreen.installedPlugins')}
-            </Text>
+            <View style={styles.installedHeaderRow}>
+              <Text
+                style={[styles.listHeader, { color: theme.onSurfaceVariant }]}
+              >
+                {searchText
+                  ? getString('browseScreen.searchResults')
+                  : getString('browseScreen.installedPlugins')}
+              </Text>
+              {!searchText && pluginsWithUpdates > 0 ? (
+                <Button
+                  title={getString('browseScreen.updateAll', {
+                    count: pluginsWithUpdates,
+                  })}
+                  textColor={theme.primary}
+                  onPress={handleUpdateAll}
+                  disabled={updatingAll.value}
+                />
+              ) : null}
+            </View>
 
             <Portal>
               <SourceSettingsModal
@@ -208,6 +259,12 @@ export const InstalledTab = memo(
 );
 
 const styles = StyleSheet.create({
+  installedHeaderRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingRight: 8,
+  },
   listHeader: {
     fontSize: 14,
     fontWeight: '500',

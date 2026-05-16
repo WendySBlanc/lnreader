@@ -64,6 +64,7 @@ export default function useChapter(
     autoScrollOffset,
     useVolumeButtons,
     volumeButtonsOffset,
+    markReadAtPercentage = 97,
   } = useChapterGeneralSettings();
   const { incognitoMode } = useLibrarySettings();
   const [error, setError] = useState<string>();
@@ -262,8 +263,7 @@ export default function useChapter(
       if (!incognitoMode) {
         updateChapterProgress(chapter.id, percentage > 100 ? 100 : percentage);
 
-        if (percentage >= 97) {
-          // a relative number
+        if (percentage >= markReadAtPercentage) {
           markChapterRead(chapter.id);
           updateTracker();
         }
@@ -273,6 +273,7 @@ export default function useChapter(
       chapter.id,
       incognitoMode,
       markChapterRead,
+      markReadAtPercentage,
       updateChapterProgress,
       updateTracker,
     ],

@@ -58,6 +58,7 @@ const GenralSettings: React.FC<GenralSettingsProps> = ({ navigation }) => {
     refreshNovelMetadata,
     disableHapticFeedback,
     useLibraryFAB,
+    autoUpdatePluginsOnLaunch,
     setAppSettings,
   } = useAppSettings();
 
@@ -207,6 +208,19 @@ const GenralSettings: React.FC<GenralSettingsProps> = ({ navigation }) => {
             label={getString('generalSettingsScreen.updateTime')}
             value={showLastUpdateTime}
             onPress={() => setShowLastUpdateTime(!showLastUpdateTime)}
+            theme={theme}
+          />
+          <SettingSwitch
+            label={getString('generalSettingsScreen.autoUpdatePlugins')}
+            description={getString(
+              'generalSettingsScreen.autoUpdatePluginsDesc',
+            )}
+            value={autoUpdatePluginsOnLaunch}
+            onPress={() =>
+              setAppSettings({
+                autoUpdatePluginsOnLaunch: !autoUpdatePluginsOnLaunch,
+              })
+            }
             theme={theme}
           />
           <List.Divider theme={theme} />

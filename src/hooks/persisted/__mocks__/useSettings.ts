@@ -18,6 +18,7 @@ export const initialAppSettings = {
   updateLibraryOnLaunch: false,
   downloadNewChapters: false,
   refreshNovelMetadata: false,
+  autoUpdatePluginsOnLaunch: true,
   hideBackdrop: false,
   defaultChapterSort: 'positionAsc',
 };
@@ -56,6 +57,8 @@ export const initialChapterGeneralSettings = {
   bionicReading: false,
   tapToScroll: false,
   TTSEnable: true,
+  markReadAtPercentage: 97,
+  autoHideUIDelaySeconds: 0,
 };
 
 export const initialChapterReaderSettings = {

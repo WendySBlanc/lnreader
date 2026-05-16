@@ -147,41 +147,44 @@ export default function usePlugins() {
     return _uninstall(plugin).then(() => {});
   };
 
-  const updatePlugin = (plugin: PluginItem) => {
-    return _update(plugin).then(_plg => {
-      if (plugin.version === _plg?.version && !__DEV__) {
-        throw new Error('No update found!');
-      }
-      if (_plg) {
-        const installedPlugins =
-          getMMKVObject<PluginItem[]>(INSTALLED_PLUGINS) || [];
-        setMMKVObject<PluginItem[]>(
-          INSTALLED_PLUGINS,
-          installedPlugins.map(plg => {
-            if (plugin.id !== plg.id) {
-              return plg;
-            }
-            const newPlugin: PluginItem = {
-              ...plugin,
-              site: _plg.site,
-              name: _plg.name,
-              version: _plg.version,
-              hasUpdate: false,
-              hasSettings: !!_plg.pluginSettings,
-            };
-            if (newPlugin.id === lastUsedPlugin?.id) {
-              setLastUsedPlugin(newPlugin);
-            }
-            return newPlugin;
-          }),
-        );
-        filterPlugins(languagesFilter);
-        return _plg.version;
-      } else {
-        throw Error(getString('browseScreen.updateFailed'));
-      }
-    });
-  };
+  const updatePlugin = useCallback(
+    (plugin: PluginItem) => {
+      return _update(plugin).then(_plg => {
+        if (plugin.version === _plg?.version && !__DEV__) {
+          throw new Error('No update found!');
+        }
+        if (_plg) {
+          const installedPlugins =
+            getMMKVObject<PluginItem[]>(INSTALLED_PLUGINS) || [];
+          setMMKVObject<PluginItem[]>(
+            INSTALLED_PLUGINS,
+            installedPlugins.map(plg => {
+              if (plugin.id !== plg.id) {
+                return plg;
+              }
+              const newPlugin: PluginItem = {
+                ...plugin,
+                site: _plg.site,
+                name: _plg.name,
+                version: _plg.version,
+                hasUpdate: false,
+                hasSettings: !!_plg.pluginSettings,
+              };
+              if (newPlugin.id === lastUsedPlugin?.id) {
+                setLastUsedPlugin(newPlugin);
+              }
+              return newPlugin;
+            }),
+          );
+          filterPlugins(languagesFilter);
+          return _plg.version;
+        } else {
+          throw Error(getString('browseScreen.updateFailed'));
+        }
+      });
+    },
+    [filterPlugins, languagesFilter, lastUsedPlugin?.id, setLastUsedPlugin],
+  );
 
   const togglePinPlugin = useCallback(
     (pluginId: string) => {
@@ -199,6 +202,28 @@ export default function usePlugins() {
     [pinnedPlugins],
   );
 
+  // Sequential + swallow per-plugin errors so one bad repo can't abort the batch.
+  const updateAllPlugins = useCallback(async (): Promise<{
+    updated: number;
+    failed: number;
+  }> => {
+    const installedPlugins =
+      getMMKVObject<PluginItem[]>(INSTALLED_PLUGINS) || [];
+    const plugsToUpdate = installedPlugins.filter(plg => plg.hasUpdate);
+
+    let updated = 0;
+    let failed = 0;
+    for (const plg of plugsToUpdate) {
+      try {
+        await updatePlugin(plg);
+        updated += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+    return { updated, failed };
+  }, [updatePlugin]);
+
   return {
     filteredAvailablePlugins,
     filteredInstalledPlugins,
@@ -211,6 +236,7 @@ export default function usePlugins() {
     installPlugin,
     uninstallPlugin,
     updatePlugin,
+    updateAllPlugins,
     togglePinPlugin,
     isPinned,
   };

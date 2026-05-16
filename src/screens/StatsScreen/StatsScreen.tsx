@@ -21,6 +21,7 @@ import {
   getLibraryStatsFromDb,
   getNovelGenresFromDb,
   getNovelStatusFromDb,
+  getReadingStreakFromDb,
 } from '@database/queries/StatsQueries';
 import { Row } from '@components/Common';
 import { overlay } from 'react-native-paper';
@@ -44,6 +45,7 @@ const StatsScreen = () => {
         getChaptersDownloadedCountFromDb(),
         getNovelGenresFromDb(),
         getNovelStatusFromDb(),
+        getReadingStreakFromDb(),
       ]);
       setStats(Object.assign(...res));
     } catch (err) {
@@ -120,6 +122,19 @@ const StatsScreen = () => {
           <StatsCard
             label={getString('statsScreen.sources')}
             value={stats.sourcesCount}
+          />
+        </Row>
+        <Text style={[styles.header, { color: theme.onSurfaceVariant }]}>
+          {getString('statsScreen.readingStreak')}
+        </Text>
+        <Row style={styles.statsRow}>
+          <StatsCard
+            label={getString('statsScreen.currentStreak')}
+            value={stats.currentStreak}
+          />
+          <StatsCard
+            label={getString('statsScreen.longestStreak')}
+            value={stats.longestStreak}
           />
         </Row>
         <Text style={[styles.header, { color: theme.onSurfaceVariant }]}>

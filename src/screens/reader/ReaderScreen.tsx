@@ -67,8 +67,14 @@ export const ChapterContent = ({
   const { novel, chapter } = useChapterContext();
   const readerSheetRef = useRef<BottomSheetModalMethods>(null);
   const theme = useTheme();
-  const { pageReader = false, keepScreenOn } = useChapterGeneralSettings();
-  const [bookmarked, setBookmarked] = useState<boolean>(chapter.bookmark ?? false);
+  const {
+    pageReader = false,
+    keepScreenOn,
+    autoHideUIDelaySeconds = 0,
+  } = useChapterGeneralSettings();
+  const [bookmarked, setBookmarked] = useState<boolean>(
+    chapter.bookmark ?? false,
+  );
 
   useEffect(() => {
     setBookmarked(chapter.bookmark ?? false);
@@ -76,6 +82,18 @@ export const ChapterContent = ({
 
   const { hidden, loading, error, webViewRef, hideHeader, refetch } =
     useChapterContext();
+
+  // Focus mode: auto-hide reader chrome after a delay of inactivity.
+  // hideHeader toggles, so we only fire it when the UI is currently shown.
+  useEffect(() => {
+    if (hidden || loading || autoHideUIDelaySeconds <= 0) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      hideHeader();
+    }, autoHideUIDelaySeconds * 1000);
+    return () => clearTimeout(timer);
+  }, [hidden, loading, autoHideUIDelaySeconds, hideHeader]);
 
   const scrollToStart = () =>
     requestAnimationFrame(() => {
@@ -121,9 +139,7 @@ export const ChapterContent = ({
     );
   }
   return (
-    <View
-      style={[{ paddingStart: left, paddingEnd: right }, styles.container]}
-    >
+    <View style={[{ paddingStart: left, paddingEnd: right }, styles.container]}>
       {keepScreenOn ? <KeepScreenAwake /> : null}
       {loading ? (
         <ChapterLoadingScreen />
